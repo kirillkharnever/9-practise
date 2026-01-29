@@ -1,0 +1,75 @@
+import java.util.Scanner;
+
+public class Main {
+
+    public static String inputString() {
+        Scanner scanner = new Scanner(System.in);
+
+        while (true) {
+            System.out.print("Введіть строку: ");
+            String text = scanner.nextLine().trim();
+
+            String[] words = text.split("\\s+");
+
+            if (words.length < 2) {
+                System.out.println("Введіть мінімум два слова");
+                continue;
+            }
+
+            boolean valid = true;
+            for (String word : words) {
+                if (word.length() < 3) {
+                    valid = false;
+                    break;
+                }
+            }
+
+            if (!valid) {
+                System.out.println("Кожне слово мінімум 3 символи довжиною");
+                continue;
+            }
+
+            return text;
+        }
+    }
+
+    public static String reverseString(String text) {
+        return new StringBuilder(text).reverse().toString();
+    }
+
+    public static String reverseEachWord(String text) {
+        String[] words = text.split("\\s+");
+        StringBuilder result = new StringBuilder();
+
+        for (int i = 0; i < words.length; i++) {
+            String reversedWord = new StringBuilder(words[i]).reverse().toString();
+            result.append(reversedWord);
+
+            if (i < words.length - 1) {
+                result.append(" ");
+            }
+        }
+
+        return result.toString();
+    }
+
+    public static void main(String[] args) {
+        String text = inputString();
+
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("\nОберіть дію:");
+        System.out.println("1 — перевернути всю строку");
+        System.out.println("2 — перевернути кожне слово окремо");
+
+        System.out.print("Ваш вибір (1 або 2): ");
+        String choice = scanner.nextLine();
+
+        if (choice.equals("1")) {
+            System.out.println("Результат: " + reverseString(text));
+        } else if (choice.equals("2")) {
+            System.out.println("Результат: " + reverseEachWord(text));
+        } else {
+            System.out.println("Слід обрати саме з запропонованих варіянтів");
+        }
+    }
+}
